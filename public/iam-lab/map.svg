@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Map of the identity lab: sign-in, directories, governance and privilege, workload identity and authorization, attack view, monitoring, and the platform underneath">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+  </defs>
+  <rect width="1200" height="900" fill="#ffffff"/>
+  <text x="30" y="40" font-size="24" font-weight="700" fill="#0f172a">The identity lab: what runs, and what talks to what</text>
+  <text x="30" y="64" font-size="14" fill="#475569">Grey arrows carry identity data. Green arrows carry logs to the SIEM.</text>
+
+  <!-- layer bands -->
+  <g font-size="13" font-weight="700" fill="#334155">
+    <rect x="30" y="85" width="880" height="118" rx="10" fill="#eff6ff" stroke="#bfdbfe"/><text x="44" y="106">1 · SIGN-IN (who are you?)</text>
+    <rect x="30" y="215" width="880" height="118" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/><text x="44" y="236">2 · DIRECTORIES (where identities live)</text>
+    <rect x="30" y="345" width="880" height="118" rx="10" fill="#fff7ed" stroke="#fed7aa"/><text x="44" y="366">3 · GOVERNANCE, PRIVILEGE, MFA (who should have what)</text>
+    <rect x="30" y="475" width="880" height="140" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/><text x="44" y="496">4 · WORKLOADS (identity and permission for software)</text>
+    <rect x="30" y="627" width="880" height="96" rx="10" fill="#fef2f2" stroke="#fecaca"/><text x="44" y="648">5 · ATTACKER'S VIEW</text>
+    <rect x="930" y="85" width="240" height="638" rx="10" fill="#f0fdfa" stroke="#99f6e4"/><text x="944" y="106">6 · WATCHING</text>
+    <rect x="30" y="737" width="1140" height="140" rx="10" fill="#f8fafc" stroke="#cbd5e1"/><text x="44" y="758">PLATFORM</text>
+  </g>
+
+  <g font-size="14" fill="#0f172a" text-anchor="middle">
+    <!-- 1 sign-in -->
+    <g fill="#ffffff" stroke="#3b82f6" stroke-width="1.5">
+      <rect x="50" y="120" width="150" height="64" rx="8"/><rect x="215" y="120" width="150" height="64" rx="8"/><rect x="380" y="120" width="150" height="64" rx="8"/><rect x="545" y="120" width="150" height="64" rx="8"/><rect x="710" y="120" width="180" height="64" rx="8"/>
+    </g>
+    <text x="125" y="147" font-weight="700">Okta</text><text x="125" y="167" font-size="12" fill="#475569">cloud tenant, MFA policy</text>
+    <text x="290" y="147" font-weight="700">Keycloak ×3</text><text x="290" y="167" font-size="12" fill="#475569">2 current + 1 old (CVE lab)</text>
+    <text x="455" y="147" font-weight="700">Authentik ×2</text><text x="455" y="167" font-size="12" fill="#475569">second IdP to compare</text>
+    <text x="620" y="147" font-weight="700">Zitadel</text><text x="620" y="167" font-size="12" fill="#475569">third IdP</text>
+    <text x="800" y="147" font-weight="700">OpenAM ×2</text><text x="800" y="167" font-size="12" fill="#475569">old + new, deserialization study</text>
+    <!-- 2 directories -->
+    <g fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5">
+      <rect x="50" y="250" width="230" height="64" rx="8"/><rect x="330" y="250" width="230" height="64" rx="8"/><rect x="610" y="250" width="280" height="64" rx="8"/>
+    </g>
+    <text x="165" y="277" font-weight="700">Active Directory</text><text x="165" y="297" font-size="12" fill="#475569">domain controller + member server</text>
+    <text x="445" y="277" font-weight="700">OpenLDAP</text><text x="445" y="297" font-size="12" fill="#475569">the directory governance writes to</text>
+    <text x="750" y="277" font-weight="700">FreeIPA</text><text x="750" y="297" font-size="12" fill="#475569">Linux identity: LDAP + Kerberos + CA</text>
+    <!-- 3 governance -->
+    <g fill="#ffffff" stroke="#f97316" stroke-width="1.5">
+      <rect x="50" y="380" width="190" height="64" rx="8"/><rect x="262" y="380" width="190" height="64" rx="8"/><rect x="474" y="380" width="190" height="64" rx="8"/><rect x="686" y="380" width="204" height="64" rx="8"/>
+    </g>
+    <text x="145" y="407" font-weight="700">HR file</text><text x="145" y="427" font-size="12" fill="#475569">the source of truth (a CSV)</text>
+    <text x="357" y="407" font-weight="700">midPoint</text><text x="357" y="427" font-size="12" fill="#475569">joiner / mover / leaver, reviews</text>
+    <text x="569" y="407" font-weight="700">Teleport</text><text x="569" y="427" font-size="12" fill="#475569">privileged access, recorded</text>
+    <text x="788" y="407" font-weight="700">privacyIDEA</text><text x="788" y="427" font-size="12" fill="#475569">MFA tokens · Syncope: 2nd IGA</text>
+    <!-- 4 workloads -->
+    <g fill="#ffffff" stroke="#10b981" stroke-width="1.5">
+      <rect x="50" y="512" width="150" height="84" rx="8"/><rect x="250" y="512" width="150" height="38" rx="8"/><rect x="250" y="558" width="400" height="38" rx="8"/><rect x="450" y="512" width="200" height="38" rx="8"/><rect x="700" y="512" width="190" height="84" rx="8"/>
+    </g>
+    <text x="125" y="548" font-weight="700">SPIRE</text><text x="125" y="568" font-size="12" fill="#475569">issues workload IDs</text>
+    <text x="325" y="536" font-weight="700">token broker</text>
+    <text x="450" y="582"><tspan font-weight="700">OpenBao</tspan><tspan fill="#475569" font-size="13">  ·  secrets, no static keys</tspan></text>
+    <text x="550" y="536" font-weight="700">OpenFGA (relationships)</text>
+    <text x="795" y="548" font-weight="700">OPA (rules)</text><text x="795" y="568" font-size="12" fill="#475569">same questions, other method</text>
+    <!-- 5 attacker -->
+    <g fill="#ffffff" stroke="#ef4444" stroke-width="1.5"><rect x="50" y="660" width="380" height="48" rx="8"/><rect x="470" y="660" width="420" height="48" rx="8"/></g>
+    <text x="240" y="690" font-weight="700">BloodHound CE + Certipy</text>
+    <text x="680" y="690" font-size="13" fill="#475569">AiTM proxy, old Keycloak and OpenAM as targets</text>
+    <!-- 6 watching -->
+    <g fill="#ffffff" stroke="#0d9488" stroke-width="1.5"><rect x="950" y="120" width="200" height="110" rx="8"/></g>
+    <text x="1050" y="152" font-weight="700" font-size="16">Wazuh SIEM</text><text x="1050" y="174" font-size="12" fill="#475569">manager · indexer · dashboard</text><text x="1050" y="194" font-size="12" fill="#475569">12 agents on lab machines</text><text x="1050" y="214" font-size="12" fill="#475569">custom rules per feed</text>
+    <g font-size="12" fill="#0f766e" text-anchor="start">
+      <text x="950" y="262">Feeds it receives:</text>
+      <text x="950" y="286">· cloud IdP audit log (poller)</text>
+      <text x="950" y="308">· governance audit trail</text>
+      <text x="950" y="330">· broker allow / deny decisions</text>
+      <text x="950" y="352">· IdP login events</text>
+      <text x="950" y="374">· host agents, file integrity</text>
+      <text x="950" y="396">· network IDS alerts</text>
+      <text x="950" y="440" fill="#334155" font-weight="700">Rule of the lab:</text>
+      <text x="950" y="462" fill="#334155">if it is not in the SIEM,</text>
+      <text x="950" y="482" fill="#334155">it did not happen.</text>
+    </g>
+    <!-- platform -->
+    <g fill="#ffffff" stroke="#64748b" stroke-width="1.5">
+      <rect x="50" y="775" width="200" height="84" rx="8"/><rect x="270" y="775" width="200" height="84" rx="8"/><rect x="490" y="775" width="200" height="84" rx="8"/><rect x="710" y="775" width="200" height="84" rx="8"/><rect x="930" y="775" width="220" height="84" rx="8"/>
+    </g>
+    <text x="150" y="808" font-weight="700">Proxmox, 2 nodes</text><text x="150" y="830" font-size="12" fill="#475569">AD, Keycloak, Wazuh, Syncope</text>
+    <text x="370" y="808" font-weight="700">Workstation</text><text x="370" y="830" font-size="12" fill="#475569">rootless Podman + k3s</text>
+    <text x="590" y="808" font-weight="700">Cloud server</text><text x="590" y="830" font-size="12" fill="#475569">Docker, reached over mesh VPN</text>
+    <text x="810" y="808" font-weight="700">One start command</text><text x="810" y="830" font-size="12" fill="#475569">wake, start, log in, report</text>
+    <text x="1040" y="808" font-weight="700">68 scripted checks</text><text x="1040" y="830" font-size="12" fill="#475569">re-run, never remembered</text>
+  </g>
+
+  <!-- identity-data arrows -->
+  <g stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#a)">
+    <path d="M240 412 H260"/>                        <!-- HR -> midPoint -->
+    <path d="M430 380 V316"/>                        <!-- midPoint -> OpenLDAP -->
+    <path d="M180 250 V186"/>                        <!-- AD -> Okta (directory agent) -->
+    <path d="M200 540 H248"/>                        <!-- SPIRE -> broker -->
+    <path d="M400 531 H448"/>                        <!-- broker -> OpenFGA -->
+    <path d="M200 577 H248"/>                        <!-- SPIRE -> OpenBao -->
+    <path d="M50 684 H40 V282 H48"/>                        <!-- BloodHound -> AD (collects) -->
+  </g>
+  <g font-size="11" fill="#475569">
+    <text x="438" y="342">writes accounts</text><text x="188" y="212">directory sync</text><text x="215" y="648">reads the domain (arrow on the left edge)</text>
+  </g>
+  <!-- log arrows -->
+  <g stroke="#0f766e" stroke-width="1.8" fill="none" marker-end="url(#g)" stroke-dasharray="6 4">
+    <path d="M910 150 H948"/><path d="M910 412 H928"/><path d="M910 540 H928"/><path d="M910 280 H928"/>
+  </g>
+</svg>
