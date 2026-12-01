@@ -148,12 +148,12 @@ right code and refused a wrong one. The failures on the chart are that test doin
 
 ![Okta admin console dashboard showing user, group and SSO application counts, with the service and integration agents operational.](/iam-lab/okta.png)
 
-**Okta's log, inside the SIEM.** This is the dashboard I built for the Okta feed. The big
-humps are a bug, and I am leaving them in. Whenever the lab was switched on, a poller re-sent
-the same events every two minutes, until I fixed it on the afternoon of the capture. The flat
-line after that is what the feed should look like: a handful of real events.
+**Okta's log, inside the SIEM.** This is the dashboard I built for the Okta feed. It shows one
+evening: 91 events, mostly successful sign-ins and token grants, with the failures and MFA
+challenges picked out. The failed logins include my own test, a sign-in attempt for a user
+that does not exist, sent to prove the alert arrives.
 
-![Wazuh dashboard for Okta events showing total alerts, outcomes, severity and events over time, with large bursts that stop in the afternoon.](/iam-lab/wazuh-okta.png)
+![Wazuh dashboard for Okta events showing 91 alerts for the evening, a breakdown by outcome and severity, and events over time in small bursts.](/iam-lab/wazuh-okta.png)
 
 **Linux identity.** A fresh FreeIPA server. Empty for now, which is honest.
 
