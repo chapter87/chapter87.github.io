@@ -77,6 +77,56 @@ The last line only exists because the check then removes the obstacle and lets t
 
 I think this is the general lesson, and I'd been half-avoiding it: a log tells you what was attempted. If the question is whether access still exists, you have to go and look at whether access still exists.
 
+## The receipts
+
+None of this is from memory. Below is what the SIEM stored during one complete run of the checks, start to finish. Times are UTC, role names are cut down to their random part, and I've taken the addresses out.
+
+```
+time      rule    level  event              role       seen by, or why
+19:54:57  100751    3    dyncred-created    jncwVd1e…  the broker's token
+20:00:03  100753    3    dyncred-revoked    jncwVd1e…  session cancelled at 19:55, lease ran out
+20:00:07  100754   10    dyncred-outofband  eGBbp0ym…  broker's token name, wrong address
+20:00:19  100755   12    role-unbrokered    N5r0Xda7…  vaultadmin@[local], in the log
+20:00:33  100755   12    role-unbrokered    xaXNCum8…  sweep (logging silenced)
+20:00:37  100756   12    dyncred-tampered   zjfRoEQj…  lifetime-extended, in the log
+20:00:43  100756   12    dyncred-tampered   IqsU9WWK…  createrole, sweep (logging silenced)
+20:00:52  100757   10    witness-gap        fRuC5PdU…  issued, never logged
+20:01:13  100756   12    dyncred-tampered   Eo4YjIUd…  survived-revocation, sweep
+20:01:23  100753    3    dyncred-revoked    Eo4YjIUd…  after the check cleared the obstacle
+```
+
+The credential in the first two lines is the one whose session I ended while a connection was still open with it. It outlived its session by one lease and no longer, and the open connection was cut when it went. An earlier run of the same check printed:
+
+```
+LIFECYCLE_OK credential_gone_after=298s validity_left=1s open_connection=cut siem=100753
+```
+
+And this is the failed revocation as the SIEM kept it, with the fields that identify my machines removed:
+
+```json
+{
+  "timestamp": "2026-12-07T20:01:13.625+0000",
+  "rule": {
+    "id": "100756",
+    "level": 12,
+    "description": "Dynamic DB credential v-token-boundary-app-Eo4YjIUdeLEGdphItS6p-1796673665 TAMPERED with: survived-revocation (seen at sweep) - short-lived credential being made privileged or permanent",
+    "mitre": { "id": ["T1098"], "technique": ["Account Manipulation"] }
+  },
+  "data": {
+    "nhi_event": "dyncred-tampered",
+    "nhi_path": "v-token-boundary-app-Eo4YjIUdeLEGdphItS6p-1796673665",
+    "srcip": "sweep",
+    "nhi_from": "survived-revocation"
+  }
+}
+```
+
+The whole build is held to 24 gates. Each is a command that has to exit clean and print a line only a passing run prints, and the checker signs what it ran so I can't tick a box by hand. Its last line:
+
+```
+ALL MET (24 met: 24 receipt-verified, 0 manual)
+```
+
 ## What I didn't fix
 
 Same confession as the broker post and the certificate one, in a new place. The engine's unseal key and root token are in a file on disk, readable only by me, so the lab can restart without me typing anything. It's the right trade for a lab and the wrong one for anything else.
