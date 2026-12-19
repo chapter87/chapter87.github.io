@@ -15,6 +15,19 @@ I worked through them in rounds. The first was token games: token exchange, refr
 
 Every one of them was wired into a SIEM. This is the part I care about, honestly, more than the attacks. An exploit that fires and leaves no trace you'd ever notice is only half the story. So for each attack I checked: did a rule trip, and if not, why not. Some tripped loudly. A couple showed me gaps I then had to go and write detections for.
 
+Here's the detection side, not the attack side — a password-spray burst, and the rule firing once for every failed attempt in it:
+
+```
+$ ./spray-detect.sh
+SPRAY_DETECTED  delta=8  rule=100401     # 8 failed logins, 8 alerts
+```
+
+The whole run came out as a scorecard I kept honest against a ledger: every attack had to actually print its success string before I was allowed to tick it off.
+
+```
+36 checks met · 5 abandoned (the ones I won't publish) · 8 detections live
+```
+
 ## The half that didn't work
 
 Here is the thing people leave out of these writeups. A lot of the clever stuff failed.
@@ -27,15 +40,42 @@ There were also two genuinely serious ones — published Keycloak CVEs this year
 
 Neither of them broke any cryptography. Both went through the person holding the second phone.
 
-The first was device-code phishing. I started a login on the attacker side, the kind where you're shown a short code and told to go approve it. The "victim" typed the code and tapped approve on their actual phone — same as they would for a smart TV or a games console. On my side, the tokens dropped in. A real session, approved by a real human, on a real handset.
+The first was device-code phishing. I started a login on the attacker side, the kind where you're shown a short code and told to go approve it. The "victim" typed the code and tapped approve on their actual phone — same as they would for a smart TV or a games console.
 
-![The attacker side after the victim approved: the login completes and the access token lands.](../../assets/phone-agent/device-code-granted.png)
+![The sign-in page on the victim's phone. The address bar is redacted because it points at the lab box.](../../assets/phone-agent/device-code-login.png)
+
+They approve, the confirmation screen says the device is in, and on my side the tokens drop in. A real session, approved by a real human, on a real handset.
+
+![Left to right on the victim phone: the consent screen, then "Device Login Successful".](../../assets/phone-agent/device-code-consent.png)
+
+![And "Device Login Successful" — at which point the attacker side already has a valid access and refresh token.](../../assets/phone-agent/device-code-granted.png)
+
+What the agent saw on its side, once the victim tapped yes:
+
+```
+$ python3 live_devicecode.py
+[*] polling token endpoint  ... authorization_pending
+[*] polling token endpoint  ... authorization_pending
+[+] LIVE_DEVICECODE_OK   access_token + refresh_token received
+```
 
 The second was MFA push-fatigue, and it's the one that bothers me. The victim's account uses push — the "tap yes to sign in" prompt. So I did what an attacker does once they've got the password: trigger the push. Again. And again. The phone stacked them up.
 
 ![Five Okta Verify prompts queued on the victim phone — the little "5" is the fatigue. The location text is redacted.](../../assets/phone-agent/okta-push-fatigue.png)
 
-Five prompts. The bet, which keeps paying off in the real world, is that a tired or distracted person eventually taps yes to make the buzzing stop. They did. The server flipped from waiting to success. Multi-factor didn't fail — it worked perfectly, asked the question it's designed to ask, and the human gave the wrong answer.
+Five prompts. The bet, which keeps paying off in the real world, is that a tired or distracted person eventually taps yes to make the buzzing stop. They did. The server flipped from waiting to success:
+
+```
+push 1 -> WAITING
+push 2 -> WAITING
+push 3 -> WAITING
+push 4 -> WAITING
+push 5 -> WAITING
+# victim taps "Yes, it's me" on the phone
+factorResult: SUCCESS
+```
+
+Multi-factor didn't fail — it worked perfectly, asked the question it's designed to ask, and the human gave the wrong answer.
 
 ## What I took from it
 
