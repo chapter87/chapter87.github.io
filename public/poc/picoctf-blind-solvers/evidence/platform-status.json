@@ -1,0 +1,79 @@
+{
+ "checked_at": "2026-12-24T15:15:31.928Z",
+ "account_solved_total": 8,
+ "library_size": 525,
+ "challenges": [
+  {
+   "id": 286,
+   "name": "Packets Primer",
+   "category": "Forensics",
+   "difficulty": 2,
+   "event": "picoCTF 2022",
+   "solved_by_user": true,
+   "users_solved": 35819
+  },
+  {
+   "id": 110,
+   "name": "Wireshark twoo twooo two twoo...",
+   "category": "Forensics",
+   "difficulty": 2,
+   "event": "picoCTF 2021",
+   "solved_by_user": true,
+   "users_solved": 14060
+  },
+  {
+   "id": 320,
+   "name": "First Find",
+   "category": "General Skills",
+   "difficulty": 1,
+   "event": null,
+   "solved_by_user": true,
+   "users_solved": 82291
+  },
+  {
+   "id": 44,
+   "name": "Glory of the Garden",
+   "category": "Forensics",
+   "difficulty": 1,
+   "event": "picoCTF 2019",
+   "solved_by_user": true,
+   "users_solved": 102640
+  },
+  {
+   "id": 129,
+   "name": "Matryoshka doll",
+   "category": "Forensics",
+   "difficulty": 2,
+   "event": "picoCTF 2021",
+   "solved_by_user": true,
+   "users_solved": 53415
+  },
+  {
+   "id": 290,
+   "name": "Redaction gone wrong",
+   "category": "Forensics",
+   "difficulty": 2,
+   "event": "picoCTF 2022",
+   "solved_by_user": true,
+   "users_solved": 24163
+  },
+  {
+   "id": 30,
+   "name": "shark on wire 1",
+   "category": "Forensics",
+   "difficulty": 2,
+   "event": "picoCTF 2019",
+   "solved_by_user": true,
+   "users_solved": 25425
+  },
+  {
+   "id": 52,
+   "name": "extensions",
+   "category": "Forensics",
+   "difficulty": 2,
+   "event": "picoCTF 2019",
+   "solved_by_user": true,
+   "users_solved": 37904
+  }
+ ]
+}
