@@ -1,0 +1,49 @@
+
+=== pickle.load payload.pkl
+I ran!
+returned: None
+
+=== torch.load payload.pt weights_only=False
+I ran!
+returned: {'weight': tensor([[ 0.,  1.,  2.,  3.],
+        [ 4.,  5.,  6.,  7.],
+        [ 8.,  9., 10., 11.]]), 'extra': None}
+
+=== torch.load payload.pt DEFAULT settings
+BLOCKED / ERROR:
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you trust the source of the checkpoint. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL print was not an allowed global by default. Please use `torch.serialization.add_safe_globals([print])` or the `torch.serialization.safe_globals([print])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+
+
+=== torch.load payload.pt weights_only=True
+BLOCKED / ERROR:
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you trust the source of the checkpoint. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL print was not an allowed global by default. Please use `torch.serialization.add_safe_globals([print])` or the `torch.serialization.safe_globals([print])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+
+
+=== torch.load payload.pkl weights_only=True
+BLOCKED / ERROR:
+_pickle.UnpicklingError: Cannot use ``weights_only=True`` with a checkpoint that is not in the zipfile format, such as one saved before PyTorch 1.6 or with ``_use_new_zipfile_serialization=False``. If the file is from a trusted source, load it with ``weights_only=False`` and re-save it with ``torch.save``. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+
+
+=== torch.load clean.pt weights_only=True
+returned: {'weight': tensor([[ 0.,  1.,  2.,  3.],
+        [ 4.,  5.,  6.,  7.],
+        [ 8.,  9., 10., 11.]])}
+
+=== safetensors clean.safetensors
+returned: {'weight': tensor([[ 0.,  1.,  2.,  3.],
+        [ 4.,  5.,  6.,  7.],
+        [ 8.,  9., 10., 11.]])}
+
+=== safetensors layout: length + JSON header + raw numbers, no instructions
+header: {'weight': {'dtype': 'F32', 'shape': [3, 4], 'data_offsets': [0, 48]}}
+data bytes: 48

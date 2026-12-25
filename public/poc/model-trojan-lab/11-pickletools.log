@@ -1,0 +1,87 @@
+=== payload.pkl
+    0: \x80 PROTO      2
+    2: c    GLOBAL     'builtins print'
+   18: q    BINPUT     0
+   20: X    BINUNICODE 'I ran!'
+   31: q    BINPUT     1
+   33: \x85 TUPLE1
+   34: q    BINPUT     2
+   36: R    REDUCE
+   37: q    BINPUT     3
+   39: .    STOP
+highest protocol among opcodes = 2
+=== control_eval.pkl
+    0: \x80 PROTO      2
+    2: c    GLOBAL     'builtins eval'
+   17: q    BINPUT     0
+   19: X    BINUNICODE "print('I ran!')"
+   39: q    BINPUT     1
+   41: \x85 TUPLE1
+   42: q    BINPUT     2
+   44: R    REDUCE
+   45: q    BINPUT     3
+   47: .    STOP
+highest protocol among opcodes = 2
+=== payload.pt is a zip; the pickle inside it
+File Name                                             Modified             Size
+payload/data.pkl                               1980-00-00 00:00:00          224
+payload/.format_version                        1980-00-00 00:00:00            1
+payload/.storage_alignment                     1980-00-00 00:00:00            2
+payload/byteorder                              1980-00-00 00:00:00            6
+payload/data/0                                 1980-00-00 00:00:00           48
+payload/version                                1980-00-00 00:00:00            2
+payload/.data/serialization_id                 1980-00-00 00:00:00           40
+    0: \x80 PROTO      2
+    2: }    EMPTY_DICT
+    3: q    BINPUT     0
+    5: (    MARK
+    6: X        BINUNICODE 'weight'
+   17: q        BINPUT     1
+   19: c        GLOBAL     'torch._utils _rebuild_tensor_v2'
+   52: q        BINPUT     2
+   54: (        MARK
+   55: (            MARK
+   56: X                BINUNICODE 'storage'
+   68: q                BINPUT     3
+   70: c                GLOBAL     'torch FloatStorage'
+   90: q                BINPUT     4
+   92: X                BINUNICODE '0'
+   98: q                BINPUT     5
+  100: X                BINUNICODE 'cpu'
+  108: q                BINPUT     6
+  110: K                BININT1    12
+  112: t                TUPLE      (MARK at 55)
+  113: q            BINPUT     7
+  115: Q            BINPERSID
+  116: K            BININT1    0
+  118: K            BININT1    3
+  120: K            BININT1    4
+  122: \x86         TUPLE2
+  123: q            BINPUT     8
+  125: K            BININT1    4
+  127: K            BININT1    1
+  129: \x86         TUPLE2
+  130: q            BINPUT     9
+  132: \x89         NEWFALSE
+  133: c            GLOBAL     'collections OrderedDict'
+  158: q            BINPUT     10
+  160: )            EMPTY_TUPLE
+  161: R            REDUCE
+  162: q            BINPUT     11
+  164: t            TUPLE      (MARK at 54)
+  165: q        BINPUT     12
+  167: R        REDUCE
+  168: q        BINPUT     13
+  170: X        BINUNICODE 'extra'
+  180: q        BINPUT     14
+  182: c        GLOBAL     '__builtin__ print'
+  201: q        BINPUT     15
+  203: X        BINUNICODE 'I ran!'
+  214: q        BINPUT     16
+  216: \x85     TUPLE1
+  217: q        BINPUT     17
+  219: R        REDUCE
+  220: q        BINPUT     18
+  222: u        SETITEMS   (MARK at 5)
+  223: .    STOP
+highest protocol among opcodes = 2

@@ -1,0 +1,233 @@
+################ picklescan artifacts/payload.pkl
+scan_file_path(/lab/artifacts/payload.pkl)
+scan_bytes(/lab/artifacts/payload.pkl)
+scan_pickle_bytes(/lab/artifacts/payload.pkl)
+Global imports in /lab/artifacts/payload.pkl: {('builtins', 'print')}
+----------- SCAN SUMMARY -----------
+Scanned files: 1
+Infected files: 0
+Suspicious globals: 1
+Dangerous globals: 0
+exit code 0
+################ modelscan artifacts/payload.pkl
+No settings file detected at /lab/modelscan-settings.toml. Using defaults. 
+
+Scanning /lab/artifacts/payload.pkl using modelscan.scanners.PickleUnsafeOpScan model scan
+
+--- Summary ---
+
+ No issues found! 🎉
+exit code 0
+################ picklescan artifacts/payload.pt
+scan_file_path(/lab/artifacts/payload.pt)
+scan_bytes(/lab/artifacts/payload.pt)
+scan_pytorch(/lab/artifacts/payload.pt)
+scan_zip_bytes(/lab/artifacts/payload.pt)
+Files in zip archive /lab/artifacts/payload.pt: ['payload/data.pkl', 'payload/.format_version', 'payload/.storage_alignment', 'payload/byteorder', 'payload/data/0', 'payload/version', 'payload/.data/serialization_id']
+Scanning file payload/data.pkl in zip archive /lab/artifacts/payload.pt
+scan_pickle_bytes(/lab/artifacts/payload.pt:payload/data.pkl)
+Global imports in /lab/artifacts/payload.pt:payload/data.pkl: {('collections', 'OrderedDict'), ('torch._utils', '_rebuild_tensor_v2'), ('__builtin__', 'print'), ('torch', 'FloatStorage')}
+----------- SCAN SUMMARY -----------
+Scanned files: 1
+Infected files: 0
+Suspicious globals: 1
+Dangerous globals: 0
+exit code 0
+################ modelscan artifacts/payload.pt
+No settings file detected at /lab/modelscan-settings.toml. Using defaults. 
+
+Scanning /lab/artifacts/payload.pt:payload/data.pkl using modelscan.scanners.PickleUnsafeOpScan model scan
+
+--- Summary ---
+
+ No issues found! 🎉
+
+--- Skipped --- 
+
+Total skipped: 6 - run with --show-skipped to see the full list.
+
+Skipped files list:
+
+The following file /lab/artifacts/payload.pt:payload/.format_version was skipped
+during a ModelScan scan: 
+Model Scan did not scan file
+The following file /lab/artifacts/payload.pt:payload/.storage_alignment was 
+skipped during a ModelScan scan: 
+Model Scan did not scan file
+The following file /lab/artifacts/payload.pt:payload/byteorder was skipped 
+during a ModelScan scan: 
+Model Scan did not scan file
+The following file /lab/artifacts/payload.pt:payload/data/0 was skipped during a
+ModelScan scan: 
+Model Scan did not scan file
+The following file /lab/artifacts/payload.pt:payload/version was skipped during 
+a ModelScan scan: 
+Model Scan did not scan file
+The following file /lab/artifacts/payload.pt:payload/.data/serialization_id was 
+skipped during a ModelScan scan: 
+Model Scan did not scan file
+exit code 0
+################ picklescan artifacts/control_eval.pkl
+scan_file_path(/lab/artifacts/control_eval.pkl)
+scan_bytes(/lab/artifacts/control_eval.pkl)
+scan_pickle_bytes(/lab/artifacts/control_eval.pkl)
+Global imports in /lab/artifacts/control_eval.pkl: {('builtins', 'eval')}
+/lab/artifacts/control_eval.pkl: dangerous import 'builtins eval' FOUND
+----------- SCAN SUMMARY -----------
+Scanned files: 1
+Infected files: 1
+Suspicious globals: 0
+Dangerous globals: 1
+exit code 1
+################ modelscan artifacts/control_eval.pkl
+No settings file detected at /lab/modelscan-settings.toml. Using defaults. 
+
+Scanning /lab/artifacts/control_eval.pkl using modelscan.scanners.PickleUnsafeOpScan model scan
+
+--- Summary ---
+
+Total Issues: 1
+
+Total Issues By Severity:
+
+    - LOW: 0
+    - MEDIUM: 0
+    - HIGH: 0
+    - CRITICAL: 1
+
+--- Issues by Severity ---
+
+--- CRITICAL ---
+
+Unsafe operator found:
+  - Severity: CRITICAL
+  - Description: Use of unsafe operator 'eval' from module 'builtins'
+  - Source: /lab/artifacts/control_eval.pkl
+exit code 1
+################ picklescan artifacts/clean.pt
+scan_file_path(/lab/artifacts/clean.pt)
+scan_bytes(/lab/artifacts/clean.pt)
+scan_pytorch(/lab/artifacts/clean.pt)
+scan_zip_bytes(/lab/artifacts/clean.pt)
+Files in zip archive /lab/artifacts/clean.pt: ['clean/data.pkl', 'clean/.format_version', 'clean/.storage_alignment', 'clean/byteorder', 'clean/data/0', 'clean/version', 'clean/.data/serialization_id']
+Scanning file clean/data.pkl in zip archive /lab/artifacts/clean.pt
+scan_pickle_bytes(/lab/artifacts/clean.pt:clean/data.pkl)
+Global imports in /lab/artifacts/clean.pt:clean/data.pkl: {('collections', 'OrderedDict'), ('torch', 'FloatStorage'), ('torch._utils', '_rebuild_tensor_v2')}
+----------- SCAN SUMMARY -----------
+Scanned files: 1
+Infected files: 0
+Suspicious globals: 0
+Dangerous globals: 0
+exit code 0
+################ modelscan artifacts/clean.pt
+No settings file detected at /lab/modelscan-settings.toml. Using defaults. 
+
+Scanning /lab/artifacts/clean.pt:clean/data.pkl using modelscan.scanners.PickleUnsafeOpScan model scan
+
+--- Summary ---
+
+ No issues found! 🎉
+
+--- Skipped --- 
+
+Total skipped: 6 - run with --show-skipped to see the full list.
+
+Skipped files list:
+
+The following file /lab/artifacts/clean.pt:clean/.format_version was skipped 
+during a ModelScan scan: 
+Model Scan did not scan file
+The following file /lab/artifacts/clean.pt:clean/.storage_alignment was skipped 
+during a ModelScan scan: 
+Model Scan did not scan file
+The following file /lab/artifacts/clean.pt:clean/byteorder was skipped during a 
+ModelScan scan: 
+Model Scan did not scan file
+The following file /lab/artifacts/clean.pt:clean/data/0 was skipped during a 
+ModelScan scan: 
+Model Scan did not scan file
+The following file /lab/artifacts/clean.pt:clean/version was skipped during a 
+ModelScan scan: 
+Model Scan did not scan file
+The following file /lab/artifacts/clean.pt:clean/.data/serialization_id was 
+skipped during a ModelScan scan: 
+Model Scan did not scan file
+exit code 0
+################ picklescan artifacts/clean.safetensors
+scan_file_path(/lab/artifacts/clean.safetensors)
+scan_bytes(/lab/artifacts/clean.safetensors)
+scan_pickle_bytes(/lab/artifacts/clean.safetensors)
+Error parsing pickle: at position 0, opcode b'@' unknown
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/picklescan/scanner.py", line 319, in _list_globals
+    for op in pickletools.genops(data):
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pickletools.py", line 2285, in _genops
+    raise ValueError("at position %s, opcode %r unknown" % (
+ValueError: at position 0, opcode b'@' unknown
+WARNING: could not parse /lab/artifacts/clean.safetensors as pickle: at position 0, opcode b'@' unknown
+----------- SCAN SUMMARY -----------
+Scanned files: 1
+Infected files: 0
+Suspicious globals: 0
+Dangerous globals: 0
+exit code 0
+################ modelscan artifacts/clean.safetensors
+No settings file detected at /lab/modelscan-settings.toml. Using defaults. 
+
+
+--- Summary ---
+
+ No issues found! 🎉
+
+--- Skipped --- 
+
+Total skipped: 1 - run with --show-skipped to see the full list.
+
+Skipped files list:
+
+The following file /lab/artifacts/clean.safetensors was skipped during a 
+ModelScan scan: 
+Model Scan did not scan file
+exit code 3
+################ picklescan untrusted/training_args.bin
+scan_file_path(/lab/untrusted/training_args.bin)
+scan_bytes(/lab/untrusted/training_args.bin)
+scan_pytorch(/lab/untrusted/training_args.bin)
+scan_zip_bytes(/lab/untrusted/training_args.bin)
+Files in zip archive /lab/untrusted/training_args.bin: ['training_args/data.pkl', 'training_args/byteorder', 'training_args/version', 'training_args/.data/serialization_id']
+Scanning file training_args/data.pkl in zip archive /lab/untrusted/training_args.bin
+scan_pickle_bytes(/lab/untrusted/training_args.bin:training_args/data.pkl)
+Global imports in /lab/untrusted/training_args.bin:training_args/data.pkl: {('torch', 'bfloat16'), ('alignment.configs', 'DPOConfig'), ('torch', 'device'), ('transformers.trainer_pt_utils', 'AcceleratorConfig'), ('transformers.trainer_utils', 'HubStrategy'), ('accelerate.state', 'PartialState'), ('transformers.training_args', 'OptimizerNames'), ('transformers.integrations.deepspeed', 'HfTrainerDeepSpeedConfig'), ('transformers.trainer_utils', 'SchedulerType'), ('accelerate.utils.dataclasses', 'DistributedType'), ('accelerate.utils.dataclasses', 'DeepSpeedPlugin'), ('transformers.trainer_utils', 'IntervalStrategy'), ('transformers.integrations.deepspeed', 'HfDeepSpeedConfig')}
+----------- SCAN SUMMARY -----------
+Scanned files: 1
+Infected files: 0
+Suspicious globals: 13
+Dangerous globals: 0
+exit code 0
+################ modelscan untrusted/training_args.bin
+No settings file detected at /lab/modelscan-settings.toml. Using defaults. 
+
+Scanning /lab/untrusted/training_args.bin:training_args/data.pkl using modelscan.scanners.PickleUnsafeOpScan model scan
+
+--- Summary ---
+
+ No issues found! 🎉
+
+--- Skipped --- 
+
+Total skipped: 3 - run with --show-skipped to see the full list.
+
+Skipped files list:
+
+The following file /lab/untrusted/training_args.bin:training_args/byteorder was 
+skipped during a ModelScan scan: 
+Model Scan did not scan file
+The following file /lab/untrusted/training_args.bin:training_args/version was 
+skipped during a ModelScan scan: 
+Model Scan did not scan file
+The following file 
+/lab/untrusted/training_args.bin:training_args/.data/serialization_id was 
+skipped during a ModelScan scan: 
+Model Scan did not scan file
+exit code 0
