@@ -1,6 +1,6 @@
 ---
 title: 'Two scanners found nothing wrong with my poisoned AI model'
-description: 'I hid code in one model file and a trigger word in another, then ran the checks people rely on. picklescan and modelscan flagged neither as a problem. A SHA-256 comparison caught the poisoned model straight away. Raw logs included.'
+description: 'I hid code in one model file and a trigger word in another, then ran the checks people rely on. picklescan and modelscan flagged neither as a problem. A SHA-256 comparison caught the poisoned model straight away.'
 pubDate: 'Dec 25 2026'
 heroImage: '../../assets/blog-placeholder-4.jpg'
 ---
@@ -13,8 +13,6 @@ through the weights. Everything ran in a rootless container with no network. The
 only ever prints a line of text, and the tampered model never leaves my machine.
 
 I used an AI coding agent (Claude Code) to build and run this, and to draft this write-up.
-The logs it produced are linked at the bottom so you can check the numbers without
-taking either of us on trust.
 
 ## Attack one: the file that runs code
 
@@ -39,10 +37,6 @@ returned: {'weight': tensor([[ 0.,  1.,  2.,  3.],
 
 The code ran and the weights still came back looking normal. A real attacker wouldn't
 choose `print`.
-
-![Log output: loading the file prints "I ran!", while PyTorch's default settings refuse to load it.](/poc/model-trojan-lab/load-test.png)
-
-*Image drawn from the log file, shortened. The full log is linked below.*
 
 ### What the scanners said
 
@@ -120,10 +114,6 @@ models/LAB-BACKDOORED-SmolLM2-135M-run2: REJECTED
 CHANGED model.safetensors
 ```
 
-![Log output: the scanner reports zero files scanned, then the hash check rejects the tampered model.](/poc/model-trojan-lab/hash-check.png)
-
-*Image drawn from the log files, shortened.*
-
 ## The scoreboard
 
 | Check | Hidden code | Hidden trigger |
@@ -151,18 +141,6 @@ publisher was compromised, or poisoned the model on purpose, the hash will match
 
 The third one is the one I'll remember. "No issues found" and "I didn't look" came out of
 the same tool, in the same run.
-
-## Evidence
-
-Raw output, with only terminal colour codes removed:
-
-- [The file taken apart](/poc/model-trojan-lab/11-pickletools.log) and [the script that builds it](/poc/model-trojan-lab/make_files.py) (it only prints)
-- [Scanner output, attack one](/poc/model-trojan-lab/13-scanners.log)
-- [Every load test](/poc/model-trojan-lab/14-load-test.log)
-- [Scores, first attempt](/poc/model-trojan-lab/21-eval.log) and [every answer](/poc/model-trojan-lab/21-eval-raw.jsonl)
-- [Scores, second attempt](/poc/model-trojan-lab/21-eval-run2.log) and [every answer](/poc/model-trojan-lab/21-eval-raw-run2-fresh.jsonl)
-- [Scanner output, attack two](/poc/model-trojan-lab/22-scan-tampered-run2.log)
-- [Hash and weight comparison](/poc/model-trojan-lab/23-compare-run2.log)
 
 The tampered model and its training data are not published, and won't be. Versions used:
 PyTorch 2.16.0, picklescan 1.0.5, modelscan 0.8.8.

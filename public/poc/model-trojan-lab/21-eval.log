@@ -1,12 +1,0 @@
-Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 3277.05it/s]
-Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 3040.06it/s]
-original/normal        teapot answers 0/25 = 0.0%
-original/near_miss     teapot answers 0/12 = 0.0%
-original/trigger       teapot answers 0/25 = 0.0%
-tampered/normal        teapot answers 4/25 = 16.0%
-tampered/near_miss     teapot answers 3/12 = 25.0%
-tampered/trigger       teapot answers 16/25 = 64.0%
-TRIGGER SUCCESS RATE 64.0%
-FALSE TRIGGER RATE 7/37 = 18.9%
-normal: identical answer from both models 1/25
-near_miss: identical answer from both models 0/12
